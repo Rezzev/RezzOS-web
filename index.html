@@ -1,163 +1,236 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" data-font="sans" data-size="md">
 <head>
-    <meta name="google-site-verification" content="j_yDLIGU3tOldwAIfWA5r3ef4KxhZINn5FeKw7upqCw" />
-    <script data-goatcounter="https://rezzev.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RezzOS - The Independent musl Linux</title>
-    <link rel="stylesheet" href="style.css">
+<meta name="google-site-verification" content="j_yDLIGU3tOldwAIfWA5r3ef4KxhZINn5FeKw7upqCw" />
+<script data-goatcounter="https://rezzev.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RezzOS - The Independent musl Linux</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%234a56a0' stroke-width='7'/%3E%3Cpath d='M50 32 30 78h40z' fill='%23f2610c'/%3E%3C/svg%3E">
+<script>
+try{var s=JSON.parse(localStorage.getItem('rezz-prefs')||'{}'),d=document.documentElement;
+if(s.theme==='auto')d.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+else if(s.theme)d.dataset.theme=s.theme;
+if(s.font)d.dataset.font=s.font;if(s.size)d.dataset.size=s.size}catch(e){}
+</script>
+<style>
+:root{
+  --bg:#ffffff; --page:#eceff1; --box:#f6f7f8; --line:#c9ced3; --text:#1a1a1a; --muted:#555c63;
+  --link:#0b4f9c; --visited:#5b3a8c; --accent:#1f4fa8; --head:#243447; --headtext:#fff; --stripe:#f3f5f6;
+  --ring-top:#05060a; --ring-bot:#4a56a0;
+  --font:Verdana,Geneva,"DejaVu Sans",Tahoma,sans-serif;
+  --mono:"DejaVu Sans Mono",Menlo,Consolas,"Courier New",monospace;
+  --scale:1;
+}
+:root[data-theme="dark"]{
+  --bg:#0c0d0f; --page:#050506; --box:#141619; --line:#2c3036; --text:#d4d7dc; --muted:#8b9199;
+  --link:#7fb0ff; --visited:#b49be0; --accent:#4a78e0; --head:#16191e; --headtext:#e8eaee; --stripe:#101215;
+  --ring-top:#d5d9f7; --ring-bot:#4a56a0;
+}
+:root[data-font="serif"]{--font:"Times New Roman",Times,"Liberation Serif",Georgia,serif}
+:root[data-font="mono"]{--font:var(--mono)}
+:root[data-size="sm"]{--scale:.9}
+:root[data-size="lg"]{--scale:1.12}
+:root[data-size="xl"]{--scale:1.25}
+
+*{box-sizing:border-box}
+html{font-size:calc(14px*var(--scale))}
+body{margin:0;background:var(--page);color:var(--text);font-family:var(--font);line-height:1.55}
+:root[data-font="serif"] body{font-size:1.1em}
+a{color:var(--link);text-decoration:none}
+a:visited{color:var(--visited)}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono,code{font-family:var(--mono)}
+
+.page{width:100%;max-width:none;margin:0;background:var(--bg);min-height:100vh}
+
+/* header */
+.top{display:flex;align-items:center;gap:1rem;padding:1.1rem 2.5rem;border-bottom:3px solid var(--accent)}
+.top svg{width:3.4rem;height:3.4rem;flex:none}
+.top h1{margin:0;font-size:2rem;line-height:1.1;font-weight:700}
+.top .sub{color:var(--muted);font-size:.95rem}
+.top .grow{flex:1}
+
+nav{background:var(--head);display:flex;flex-wrap:wrap;padding:0 1.4rem}
+nav a,nav a:visited{color:var(--headtext);padding:.55rem 1.1rem;border-right:1px solid rgba(255,255,255,.14);font-size:.95rem}
+nav a:hover{background:rgba(255,255,255,.1);text-decoration:none}
+
+.prefs{position:relative}
+.prefs>button{background:var(--box);border:1px solid var(--line);color:var(--text);font:inherit;font-size:.85rem;padding:.2rem .6rem;cursor:pointer}
+.panel{position:absolute;right:0;top:calc(100% + .4rem);width:16rem;background:var(--box);border:1px solid var(--muted);padding:.8rem;z-index:10;display:none}
+.panel.open{display:block}
+.panel h3{margin:0 0 .3rem;font-size:.85rem;font-weight:700}
+.panel .row{display:flex;gap:.25rem;margin-bottom:.8rem}
+.panel .row:last-child{margin-bottom:0}
+.panel .row button{flex:1;background:var(--bg);border:1px solid var(--line);color:var(--text);font:inherit;font-size:.85rem;padding:.3rem 0;cursor:pointer}
+.panel .row button[aria-pressed="true"]{background:var(--head);color:var(--headtext);border-color:var(--head)}
+
+main{padding:1.2rem 2.5rem 0}
+.intro{margin:0 0 1.2rem;color:var(--muted)}
+
+h2{font-size:1.15rem;margin:2rem 0 .7rem;padding-bottom:.25rem;border-bottom:1px solid var(--line)}
+p{margin:0 0 .9rem;max-width:80rem}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:.4rem .7rem;border:1px solid var(--line);vertical-align:top}
+th{background:var(--box);font-weight:700}
+tbody tr:nth-child(even){background:var(--stripe)}
+table.kv th{width:11rem;font-weight:700}
+table.kv tr:nth-child(even){background:none}
+.date{white-space:nowrap;font-family:var(--mono);font-size:.9em}
+
+/* latest release box */
+.latest{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  background:var(--box);border:1px solid var(--line);padding:1rem 1.2rem;margin:0 0 1.2rem}
+.latest b{font-size:1.25rem}
+.latest small{display:block;color:var(--muted)}
+.btn,.btn:visited{display:inline-block;background:var(--accent);color:#fff;font-weight:700;padding:.55rem 1.3rem;border:1px solid rgba(0,0,0,.25);font-size:1rem}
+.btn:hover{text-decoration:none;filter:brightness(1.1)}
+
+.news{padding:.6rem 0;border-bottom:1px dotted var(--line)}
+.news:last-child{border-bottom:0}
+.news .hd{font-weight:700}
+.news .hd span{font-family:var(--mono);font-weight:400;color:var(--muted);font-size:.9em;margin-right:.6rem}
+.news p{margin:.3rem 0 0;max-width:none}
+
+code{background:var(--box);border:1px solid var(--line);padding:0 .3rem;font-size:.92em}
+
+footer{margin-top:2.5rem;padding:1rem 2.5rem 1.6rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;background:var(--box)}
+
+@media(max-width:40rem){
+  .top{flex-wrap:wrap}
+  table.kv th{width:7.5rem}
+  .cw{overflow-x:auto}
+}
+</style>
 </head>
 <body>
+<div class="page">
 
-    <header>
-        <h1>RezzOS</h1>
-        <div class="subtitle">A lightweight operating system with an emphasis on instant usability, powered by the Linux kernel, musl libc, and BusyBox.</div>
-        <nav style="margin-top: 15px;">
-            <a href="index.html">Home</a> &middot;
-            <a href="https://github.com/Rezzev/RezzOS/releases">Download</a> &middot;
-            <a href="documentation.html">Documentation</a> &middot;
-            <a href="https://github.com/Rezzev/RezzOS">Source Code</a>
-        </nav>
-    </header>
+<header class="top">
+  <svg viewBox="0 0 1180 1180" aria-label="RezzOS logo">
+    <defs>
+      <linearGradient id="ring" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ring-top)"/><stop offset="1" style="stop-color:var(--ring-bot)"/></linearGradient>
+      <linearGradient id="tri" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5200"/><stop offset="1" stop-color="#bb9a4c"/></linearGradient>
+      <clipPath id="cl"><circle cx="589" cy="589" r="441"/></clipPath>
+    </defs>
+    <circle cx="589" cy="589" r="441" fill="none" stroke="url(#ring)" stroke-width="72"/>
+    <g clip-path="url(#cl)"><path d="M589 385 357 925h464z" fill="url(#tri)"/></g>
+    <ellipse cx="589" cy="955" rx="241" ry="111" fill="#03121a" opacity=".92"/>
+    <path d="M532 653h104l50 88-50 88H532l-52-88z" fill="#3b2410" opacity=".55" stroke="#c4651c" stroke-opacity=".5" stroke-width="8"/>
+  </svg>
+  <div>
+    <h1>RezzOS</h1>
+    <div class="sub">The Independent musl Linux</div>
+  </div>
+  <div class="grow"></div>
+  <div class="prefs">
+    <button id="pbtn" aria-expanded="false" aria-controls="panel" title="Appearance">Aa</button>
+    <div class="panel" id="panel" role="dialog" aria-label="Appearance settings">
+      <h3>Theme</h3>
+      <div class="row" data-key="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button><button data-v="auto">Auto</button></div>
+      <h3>Font</h3>
+      <div class="row" data-key="font"><button data-v="sans">Sans</button><button data-v="serif">Serif</button><button data-v="mono">Mono</button></div>
+      <h3>Size</h3>
+      <div class="row" data-key="size"><button data-v="sm">S</button><button data-v="md">M</button><button data-v="lg">L</button><button data-v="xl">XL</button></div>
+    </div>
+  </div>
+</header>
 
-    <main>
-        <h2 style="margin-bottom: 15px;">Latest News</h2>
-        
-        <div class="news-item">
-            <div class="news-date mono">06.11.2026</div>
-            <div class="news-text">
-                <strong>RezzOS 1.7.5 released</strong><br>
-                A full-fledged package manager apk-static from the alpine linux distribution has been added, which uses its own repositories. As a result, the need for your own browser was removed, in future versions utilities that can be installed from the package manager will be gradually removed.The Tiny C Comiler was removed and replaced by the more universal and standard GNU Compiler Collection.Automatic updating of ca-certificates has been added tohelp you get started quickly.A separate directory was created for the program source code.A significant amount of additional documentation has been added, which can be found in the /docs directory.
-                <br><a href="https://github.com/Rezzev/RezzOS/releases/download/1.75/rezzos.iso">Download RezzOS ISO</a>
-            </div>
-        </div>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="#releases">Releases</a>
+  <a href="https://github.com/Rezzev/RezzOS/releases">Download</a>
+  <a href="documentation.html">Documentation</a>
+  <a href="https://github.com/Rezzev/RezzOS">Source Code</a>
+  <a href="#about">About</a>
+  <a href="#contributors">Contributors</a>
+  <a href="https://t.me/Losk149">Telegram</a>
+</nav>
 
-        <div class="news-item">
-            <div class="news-date mono">Long ago</div>
-            <div class="news-text">
-                <strong>RezzOS 1.7.4 relased</strong><br>
-                The built-in code editor has been updated, a custom X11 compositor has been added, and 1920x1080 resolution is now supported.
-            </div>
-        </div>
+<main>
+  <p class="intro">A lightweight operating system with an emphasis on instant usability, powered by the Linux kernel, musl libc, and BusyBox.</p>
 
-        <hr>
+  <div class="latest">
+    <div><small>Latest release</small><b>RezzOS 1.7.5</b> <span class="mono">(2026-11-06)</span></div>
+    <a class="btn" href="https://github.com/Rezzev/RezzOS/releases/download/1.75/rezzos.iso">Download ISO</a>
+  </div>
 
-        <!-- Новый большой блок с описанием -->
-        <h2 style="margin-bottom: 15px;">About RezzOS</h2>
-        
-        <p><strong>RezzOS</strong> is an independent, lightweight Linux distribution built from the ground up with a focus on simplicity, transparency, and performance. Unlike traditional distributions that carry decades of legacy code, RezzOS is designed to be minimal by default, providing an instant-use environment that doesn't sacrifice functionality.</p>
-        
-        <p>At its core, RezzOS relies on the <strong>musl C standard library</strong> and <strong>BusyBox core utilities</strong>. By avoiding the heavy footprint of <span class="mono">glibc</span> and GNU coreutils, we achieve significantly lower memory usage, faster boot times, and a much smaller attack surface. This makes RezzOS an ideal candidate for virtualization, containerization, embedded systems, and older hardware.</p>
+  <h2 id="releases">Releases</h2>
+  <div class="cw"><table>
+    <thead><tr><th>Version</th><th>Released</th><th>Download</th></tr></thead>
+    <tbody>
+      <tr><td>1.7.5</td><td class="date">2026-11-06</td><td><a href="https://github.com/Rezzev/RezzOS/releases/download/1.75/rezzos.iso">rezzos.iso</a></td></tr>
+      <tr><td>1.7.4</td><td class="date">long ago</td><td><a href="https://github.com/Rezzev/RezzOS/releases">all releases</a></td></tr>
+    </tbody>
+  </table></div>
 
-        <p>For process supervision and system initialization, RezzOS utilizes <strong>runit</strong>. The init system is entirely script-based, highly reliable, and incredibly fast, avoiding the complexities and overhead associated with modern service managers.</p>
+  <h2>Latest news</h2>
+  <div class="news">
+    <div class="hd"><span>06.11.2026</span>RezzOS 1.7.5 released</div>
+    <p>A full-fledged package manager, apk-static from Alpine Linux, has been added and uses its own repositories. As a result, the need for a bundled browser was removed, and in future versions utilities that can be installed from the package manager will be gradually removed. The Tiny C Compiler was replaced by the more universal and standard GNU Compiler Collection. Automatic updating of ca-certificates has been added to help you get started quickly. A separate directory was created for program source code, and a significant amount of additional documentation can be found in the <code>/docs</code> directory.</p>
+  </div>
+  <div class="news">
+    <div class="hd"><span>Long ago</span>RezzOS 1.7.4 released</div>
+    <p>The built-in code editor has been updated, a custom X11 compositor has been added, and 1920x1080 resolution is now supported.</p>
+  </div>
 
-        <p>Package management in RezzOS is handled by a custom, fully static implementation of Alpine's <span class="mono">apk</span> package manager. This allows users to tap into Alpine's vast repositories of musl-compatible software while maintaining complete control over the system's binaries.</p>
+  <h2 id="about">About RezzOS</h2>
+  <p><strong>RezzOS</strong> is an independent, lightweight Linux distribution built from the ground up with a focus on simplicity, transparency, and performance. Unlike traditional distributions that carry decades of legacy code, RezzOS is minimal by default, providing an instant-use environment that doesn't sacrifice functionality.</p>
+  <p>At its core, RezzOS relies on the <strong>musl C standard library</strong> and <strong>BusyBox core utilities</strong>. By avoiding the heavy footprint of <code>glibc</code> and GNU coreutils, we achieve significantly lower memory usage, faster boot times, and a much smaller attack surface. This makes RezzOS a good fit for virtualization, containers, embedded systems, and older hardware.</p>
+  <p>For process supervision and system initialization, RezzOS uses <strong>runit</strong>. The init system is entirely script-based, reliable, and fast, avoiding the complexity and overhead of modern service managers.</p>
+  <p>Package management is handled by a custom, fully static build of Alpine's <code>apk</code>. This gives you access to Alpine's vast repositories of musl-compatible software while keeping complete control over the system's binaries.</p>
+  <p>Our mission is to give developers, power users, and enthusiasts a clean, predictable, and hackable operating system. Whether you are building a custom appliance or simply want a fast desktop, RezzOS gives you exactly what you need, and nothing you don't.</p>
+  <p><a href="documentation.html"><strong>Read the full documentation</strong></a></p>
 
-        <p>Our mission is to provide developers, power users, and enthusiasts with a clean, predictable, and hackable operating system. Whether you are building a custom appliance or simply want a fast desktop environment, RezzOS gives you exactly what you need—and nothing you don't.</p>
-        
-        <div style="margin-top: 20px;">
-            <a href="documentation.html" style="font-weight: bold;">&rarr; Read the full Documentation</a>
-        </div>
-                <hr>
+  <h2 id="contributors">Contributors</h2>
+  <p>Thanks to everyone who contributes to the development of this project.</p>
+  <div class="cw"><table>
+    <thead><tr><th>Name</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://github.com/Rezzev">Rezzev</a></td><td>Project creator, architecture, build system, Lua integration, support, and general development.</td></tr>
+      <tr><td><a href="https://github.com/keeniGithub">Kenyka Kenykovich</a></td><td>GUI, JWM integration, desktop environment work, SSH, multi-user support, service management, interface improvements.</td></tr>
+      <tr><td><a href="https://github.com/neko-qt">neko_qt</a></td><td>Rezz utils, build improvements, kernel configuration, init fixes.</td></tr>
+      <tr><td><a href="https://github.com/drawiks">drawiks</a></td><td>Wi-Fi stack, rezzwifi, iwd, rezzusb, rezztz, installation fixes, kernel configuration, and other improvements.</td></tr>
+      <tr><td><a href="https://github.com/tanukis0408">tanukis0408</a></td><td>Package updates, fixes, and other contributions.</td></tr>
+      <tr><td><a href="https://github.com/wqreloxz">wqreloxz</a></td><td>Service scripts, package manager, init improvements.</td></tr>
+      <tr><td><a href="https://github.com/topdatop01">TOPDATOP</a></td><td>Wireless support, iwd, dhcpcd.</td></tr>
+      <tr><td><a href="https://github.com/thebiggestlarp">thebiggestlarp</a></td><td>Developer of rezzfetch.</td></tr>
+      <tr><td><a href="https://github.com/superuserdo-sudo">superuserdo-sudo</a></td><td>Init security layer development.</td></tr>
+    </tbody>
+  </table></div>
+</main>
 
-        <h2 style="margin-bottom: 15px;">Contributors</h2>
-        <p style="margin-bottom: 20px;">Thanks to everyone who contributes to the development of this project.</p>
+<footer>&copy; 2026 The RezzOS Project. All code is licensed under the GPL License.<br>Contact: <a href="https://t.me/Losk149">Telegram @Losk149</a></footer>
+</div>
 
-        <div class="contributors-grid">
-            
-            <div class="contributor">
-                <div class="contributor-name">
-                    <strong><a href="https://github.com/Rezzev">Rezzev</a></strong>
-                </div>
-                <div class="contributor-role">
-                    Project creator, architecture, build system, Lua integration, support, and general development.
-                </div>
-            </div>
-
-            <div class="contributor">
-                <div class="contributor-name">
-                    <strong><a href="https://github.com/keeniGithub">Kenyka Kenykovich</a></strong>
-                </div>
-                <div class="contributor-role">
-                    GUI, JWM integration, desktop environment work, SSH, multi-user support, service management, interface improvements.
-                </div>
-            </div>
-
-            <div class="contributor">
-                <div class="contributor-name">
-                    <strong><a href="https://github.com/neko-qt">neko_qt</a></strong>
-                </div>
-                <div class="contributor-role">
-                    Rezz utils, build improvements, kernel configuration, init fixes.
-                </div>
-            </div>
-
-            <div class="contributor">
-                <div class="contributor-name">
-                    <strong><a href="https://github.com/drawiks">drawiks</a></strong>
-                </div>
-                <div class="contributor-role">
-                    Wi-Fi stack, rezzwifi, iwd, rezzusb, rezztz, installation fixes, kernel configuration, and other improvements.
-                </div>
-            </div>
-
-            <div class="contributor">
-                <div class="contributor-name">
-                    <strong><a href="https://github.com/tanukis0408">tanukis0408</a></strong>
-                </div>
-                <div class="contributor-role">
-                    Package updates, fixes, and other contributions.
-                </div>
-            </div>
-
-            <div class="contributor">
-                <div class="contributor-name">
-                    <strong><a href="https://github.com/wqreloxz">wqreloxz</a></strong>
-                </div>
-                <div class="contributor-role">
-                    Service scripts, package manager, init improvements.
-                </div>
-            </div>
-
-            <div class="contributor">
-                <div class="contributor-name">
-                    <strong><a href="https://github.com/topdatop01">TOPDATOP</a></strong>
-                </div>
-                <div class="contributor-role">
-                    Wireless support, iwd, dhcpcd.
-                </div>
-            </div>
-
-            <div class="contributor">
-                <div class="contributor-name">
-                    <strong><a href="https://github.com/thebiggestlarp">thebiggestlarp</a></strong>
-                </div>
-                <div class="contributor-role">
-                    Developer of rezzfetch.
-                </div>
-            </div>
-
-            <div class="contributor">
-                <div class="contributor-name">
-                    <strong><a href="https://github.com/superuserdo-sudo">superuserdo-sudo</a></strong>
-                </div>
-                <div class="contributor-role">
-                    Init security layer development.
-                </div>
-            </div>
-
-        </div>
-
-    </main>
-
-    <footer>
-    </main>
-
-    <footer>
-        <p>&copy; 2026 The RezzOS Project. All code is licensed under the GPL License.</p>
-    </footer>
-
+<script>
+(function(){
+  var d=document.documentElement, prefs={theme:'light',font:'sans',size:'md'};
+  try{Object.assign(prefs,JSON.parse(localStorage.getItem('rezz-prefs')||'{}'))}catch(e){}
+  var mq=matchMedia('(prefers-color-scheme: dark)');
+  function apply(){
+    d.dataset.theme=prefs.theme==='auto'?(mq.matches?'dark':'light'):prefs.theme;
+    d.dataset.font=prefs.font; d.dataset.size=prefs.size;
+    document.querySelectorAll('.row').forEach(function(r){
+      r.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===prefs[r.dataset.key])})
+    });
+  }
+  document.querySelectorAll('.row button').forEach(function(b){
+    b.addEventListener('click',function(){
+      prefs[b.parentNode.dataset.key]=b.dataset.v; apply();
+      try{localStorage.setItem('rezz-prefs',JSON.stringify(prefs))}catch(e){}
+    });
+  });
+  mq.addEventListener&&mq.addEventListener('change',apply);
+  var btn=document.getElementById('pbtn'),panel=document.getElementById('panel');
+  btn.addEventListener('click',function(e){e.stopPropagation();var o=panel.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+  document.addEventListener('click',function(e){if(!panel.contains(e.target)){panel.classList.remove('open');btn.setAttribute('aria-expanded',false)}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){panel.classList.remove('open');btn.focus()}});
+  apply();
+})();
+</script>
 </body>
 </html>
