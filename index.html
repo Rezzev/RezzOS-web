@@ -154,20 +154,25 @@ footer{margin-top:2.5rem;padding:1rem 2.5rem 1.6rem;border-top:1px solid var(--l
   <p class="intro">A lightweight operating system with an emphasis on instant usability, powered by the Linux kernel, musl libc, and BusyBox.</p>
 
   <div class="latest">
-    <div><small>Latest release</small><b>RezzOS 1.7.5</b> <span class="mono">(2026-11-06)</span></div>
-    <a class="btn" href="https://github.com/Rezzev/RezzOS/releases/download/1.75/rezzos.iso">Download ISO</a>
+    <div><small>Latest release</small><b>RezzOS 1.7.6</b> <span class="mono">(2026-12-05)</span></div>
+    <a class="btn" href="https://github.com/Rezzev/RezzOS/releases/download/1.76/rezzos.iso">Download ISO</a>
   </div>
 
   <h2 id="releases">Releases</h2>
   <div class="cw"><table>
     <thead><tr><th>Version</th><th>Released</th><th>Download</th></tr></thead>
     <tbody>
+      <tr><td>1.7.6</td><td class="date">2026-12-05</td><td><a href="https://github.com/Rezzev/RezzOS/releases/download/1.76/rezzos.iso">rezzos.iso</a></td></tr>
       <tr><td>1.7.5</td><td class="date">2026-11-06</td><td><a href="https://github.com/Rezzev/RezzOS/releases/download/1.75/rezzos.iso">rezzos.iso</a></td></tr>
       <tr><td>1.7.4</td><td class="date">long ago</td><td><a href="https://github.com/Rezzev/RezzOS/releases">all releases</a></td></tr>
     </tbody>
   </table></div>
 
   <h2>Latest news</h2>
+  <div class="news">
+    <div class="hd"><span>05.12.2026</span>RezzOS 1.7.6 released</div>
+    <p>The window manager configuration has been completely reworked to be more minimalist: the default desktop is now cleaner, lighter on resources and less cluttered, while remaining easy to customize. The <code>nano</code> editor has been replaced by <code>helix</code>, a modern modal editor with built-in syntax highlighting and language server support. A custom terminal emulator has been implemented and now replaces <code>st</code>, giving better integration with the rest of the system. Internet connectivity startup has been fixed, so the network now comes up reliably and quickly on boot. Experimental dual-boot support has been added, which makes it possible to install RezzOS alongside another operating system. UEFI installation issues have been resolved, so the installer now works correctly on a wider range of modern hardware. Additionally, built-in utilities have been integrated into <code>rofi</code>, so system tools can be launched from a single fast menu without digging through the desktop.</p>
+  </div>
   <div class="news">
     <div class="hd"><span>06.11.2026</span>RezzOS 1.7.5 released</div>
     <p>A full-fledged package manager, apk-static from Alpine Linux, has been added and uses its own repositories. As a result, the need for a bundled browser was removed, and in future versions utilities that can be installed from the package manager will be gradually removed. The Tiny C Compiler was replaced by the more universal and standard GNU Compiler Collection. Automatic updating of ca-certificates has been added to help you get started quickly. A separate directory was created for program source code, and a significant amount of additional documentation can be found in the <code>/docs</code> directory.</p>
